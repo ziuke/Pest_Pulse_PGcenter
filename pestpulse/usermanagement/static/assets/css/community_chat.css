@@ -1,0 +1,109 @@
+/* Container */
+.chat-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    background-color: #e6f5d0; /* light green background */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+.chat-container h2 {
+    color: #0b6623; /* dark green heading */
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Chat log box */
+#chat-log {
+    height: 400px;
+    overflow-y: auto;
+    border: 1px solid #0b6623;
+    padding: 10px;
+    background-color: #555656; /* dark green */
+    border-radius: 8px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* Messages */
+.chat-message {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+.chat-message.self {
+    align-items: flex-end;
+}
+.chat-message.other {
+    align-items: flex-start;
+}
+.chat-message .bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    word-wrap: break-word;
+    color: white;
+}
+.chat-message.self .bubble {
+    background-color: #1e7e34; /* slightly lighter dark green for self */
+    border-bottom-right-radius: 0;
+}
+.chat-message.other .bubble {
+    background-color: #145214; /* darker green for others */
+    border-bottom-left-radius: 0;
+}
+
+/* Username & timestamp below each message */
+.message-info {
+    font-size: 0.75em;
+    color: #cfecc9;
+    margin-top: 3px;
+}
+.message-info .user {
+    font-weight: bold;
+}
+
+/* No messages */
+.no-message {
+    color: white;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Chat form */
+.chat-form {
+    display: flex;
+    justify-content: space-between;
+}
+#chat-input {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #0b6623;
+    border-radius: 5px;
+    outline: none;
+}
+#chat-submit {
+    width: 18%;
+    padding: 10px;
+    background-color: #28a745; /* bright green */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#chat-submit:hover {
+    background-color: #19692c; /* dark green on hover */
+}
+
+/* Scrollbar styling (optional) */
+#chat-log::-webkit-scrollbar {
+    width: 8px;
+}
+#chat-log::-webkit-scrollbar-thumb {
+    background-color: #19692c;
+    border-radius: 4px;
+}

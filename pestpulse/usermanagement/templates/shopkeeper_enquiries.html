@@ -1,0 +1,33 @@
+{% include 'header.html' %}
+<h2>Enquiries Received</h2>
+
+{% if enquiries %}
+  {% for enquiry in enquiries %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom: 20px;">
+      <p><strong>From (Farmer):</strong> {{ enquiry.sender.username }}ddddddddddddd</p>
+      <p><strong>Product:</strong> {{ enquiry.product.name }}</p>
+      <p><strong>Message:</strong> {{ enquiry.message }}</p>
+      <p><small>Sent at: {{ enquiry.sent_at }}</small></p>
+
+      <!-- Show replies -->
+      {% for reply in enquiry.replies.all %}
+        <div style="margin-left: 20px; border-left: 2px solid #aaa; padding-left: 10px; margin-top: 10px;">
+          <p><strong>{{ reply.farmer.username }} replied:</strong> {{ reply.message }}</p>
+          <p><small>Sent at: {{ reply.sent_at }}</small></p>
+        </div>
+      {% empty %}
+        <p><em>No replies yet.</em></p>
+      {% endfor %}
+
+      <!-- Reply form -->
+      <form method="post" action="{% url 'reply_enquiry' %}" style="margin-top:10px;">
+        {% csrf_token %}
+        <textarea name="message" rows="2" required></textarea>
+        <input type="hidden" name="enquiry_id" value="{{ enquiry.id }}">
+        <button type="submit">Reply</button>
+      </form>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No enquiries received yet.</p>
+{% endif %}

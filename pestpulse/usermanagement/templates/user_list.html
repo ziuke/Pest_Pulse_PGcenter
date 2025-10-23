@@ -1,0 +1,62 @@
+
+{% load static %}
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/assets/user_list.css' %}">
+
+
+
+
+<h2>{{ user_type|capfirst }} List</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            {% if user_type == 'farmer' %}
+                <th>Farm Name</th>
+                <th>Farm location</th>
+                <th>Crop Type</th>
+            {% elif user_type == 'expert' %}
+                <th>Expertise Area</th>
+                <th>Years of Experience</th>
+                <th>Qualification</th>
+                <th>Current Job</th>
+                 <th>Action</th>
+            {% elif user_type == 'shopkeeper' %}
+                <th>Shop Name</th>
+                <th>location</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.user.username }}</td>
+            <td>{{ user.user.email }}</td>
+            {% if user_type == 'farmer' %}
+                <td>{{ user.farm_name }}</td>
+                <td>{{ user.farm_location }}</td>
+
+                <td>{{ user.crop_type }}</td>
+            {% elif user_type == 'expert' %}
+                <td>{{ user.expertise_area }}</td>
+                <td>{{ user.years_of_experience }}</td>
+                <td>{{ user.qualification }}</td>
+                <td>{{ user.current_job }}</td>
+                <td>
+                {% if p.status != "approved" %}
+                 <a href="{% url 'approve_expert' user.id %}" class="btn btn-success btn-sm">Approve</a>
+                {% endif %}
+                {% if p.status != "rejected" %}
+                 <a href="{% url 'reject_expert' user.id %}" class="btn btn-danger btn-sm">Reject</a>
+                {% endif %}
+                </td>
+            {% elif user_type == 'shopkeeper' %}
+                <td>{{ user.shop_name }}</td>
+                <td>{{ user.shop_location }}</td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'user_type_selection' %}">Back to User Type Selection</a>

@@ -1,0 +1,56 @@
+.custom-table-box {
+    max-width: 900px;
+    margin: 40px auto;           /* Center horizontally with some vertical spacing */
+    padding: 20px 30px;
+    background-color: #e6f9e6;   /* Light green background for the box */
+    border: 2px solid #28a745;   /* Green border */
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Heading styles with green background and black text */
+.custom-table-box h2 {
+    background-color: #c8facc; /* Light green background */
+    color: #28a745;            /* Green text */
+    text-align: center;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Table styles */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #000;               /* Black text */
+    border: 2px solid #28a745; /* Green border around table */
+    table-layout: fixed;       /* Ensures fixed column width */
+}
+
+/* Table header cells: no inner borders, light green background */
+.orders-table thead th {
+    background-color: #c8facc;
+    color: #000;
+    padding: 12px 15px;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: none;       /* No border between header cells */
+}
+
+/* Table body cells: green borders */
+.orders-table tbody td {
+    border: 1px solid #28a745;
+    padding: 12px 15px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* No orders message styling */
+.no-orders-message {
+    text-align: center;
+    font-size: 18px;
+    color: #000;
+    margin-top: 30px;
+}

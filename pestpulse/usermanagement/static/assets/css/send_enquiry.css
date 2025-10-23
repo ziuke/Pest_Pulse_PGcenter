@@ -1,0 +1,66 @@
+.enquiry-container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #e8f5e9;  /* Light green background */
+    border: 1px solid #c8e6c9;
+    font-family: Arial, sans-serif;
+    color: #000; /* Black text */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.enquiry-form textarea {
+    width: 100%;                  /* Full width of form container */
+    min-height: 120px;            /* Rectangular shape */
+    resize: vertical;             /* Allow vertical resize only */
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;       /* Includes padding in width */
+}
+
+
+.enquiry-heading {
+    text-align: center;
+    color: #2e7d32;  /* Dark green */
+    margin-bottom: 15px;
+}
+
+.product-heading {
+    text-align: center;
+    color: #388e3c;
+    margin-bottom: 25px;
+}
+
+.enquiry-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.enquiry-form input,
+.enquiry-form textarea,
+.enquiry-form select {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.btn-send {
+    background-color: #4caf50;  /* Green */
+    color: white;
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    width: fit-content;
+    align-self: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-send:hover {
+    background-color: #388e3c;
+}

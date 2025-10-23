@@ -1,0 +1,70 @@
+{% include 'header.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'assets/css/pest_list.css' %}">
+
+<div class="container mt-4 pest-list-box">
+    <h2 class="box-heading">My Products</h2>
+
+    <div class="text-center mb-3">
+        <a href="{% url 'add_product' %}" class="btn btn-success btn-lg">Add New Product</a>
+    </div>
+
+    <table class="table pest-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>user</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Available</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" width="50" height="50" alt="Product">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ product.shopkeeper.username }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>${{ product.price }}</td>
+                <td>
+                    {% if product.available %}
+                        <span class="text-success">Yes</span>
+                    {% else %}
+                        <span class="text-danger">No</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if product.available %}
+                        {{ product.quantity }} {% if product.quantity_type == "kg" %}kg{% else %}per piece{% endif %}
+                    {% else %}
+                        <span class="text-danger">Not available</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'edit_product' product.id %}" class="btn btn-sm btn-edit">Edit</a>
+                    <a href="{% url 'toggle_product_availability' product.id %}" class="btn btn-sm btn-delete">
+                        {% if product.available %}Disable{% else %}Enable{% endif %}
+                    </a>
+                    <a href="{% url 'delete_product' product.id %}" class="btn btn-sm btn-edit">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No products found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

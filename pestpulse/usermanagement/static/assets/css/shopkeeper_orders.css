@@ -1,0 +1,55 @@
+/* Container centered with fixed max-width */
+.orders-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #e6f9e6; /* Light green box */
+    padding: 30px;
+    border-radius: 10px;
+    color: black;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Heading in green with no underline or border */
+.orders-heading {
+    background-color: #b2f2b2; /* lighter green background behind heading */
+    color: #28a745; /* green text */
+    padding: 15px 20px;
+    margin: 0 -30px 30px -30px; /* stretch heading background full width of container */
+    border-radius: 10px 10px 0 0;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none; /* remove underline if any */
+    border-bottom: none;
+}
+
+/* Table styling */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Table headers */
+.orders-table thead th {
+    background-color: #c8facc; /* light green */
+    color: black;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+/* Table body cells */
+.orders-table tbody td {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+/* No orders message styling */
+.no-orders-msg {
+    text-align: center;
+    font-style: italic;
+    margin-top: 20px;
+    color: black;
+}
+

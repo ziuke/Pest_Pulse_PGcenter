@@ -1,0 +1,33 @@
+{% include 'header.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/css/chat_list.css' %}">
+
+<div class="container mt-4">
+    <div class="chat-box p-4">
+        <h2 class="box-heading">All Experts</h2>
+        <table class="table table-striped table-bordered chat-table">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Expertise Area</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expert in experts %}
+            <tr>
+                <td>{{ expert.user.username|title }}</td>
+                <td>{{ expert.expertise_area }}</td>
+                <td>
+                    <a href="{% url 'chat_with_expert' expert.user.id %}" class="btn btn-sm btn-chat">Open Chat</a>
+                    </td>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">No experts found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

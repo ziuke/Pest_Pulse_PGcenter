@@ -1,0 +1,11 @@
+{% include 'header.html' %}
+
+<div class="container mt-4">
+    <h2>Enquire about {{ product.name }}</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Send Enquiry</button>
+        <a href="{% url 'farmer_product_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

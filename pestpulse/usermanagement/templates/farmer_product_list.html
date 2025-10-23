@@ -1,0 +1,25 @@
+{% include 'header.html' %}
+
+<div class="container mt-4">
+    <h2>Available Products</h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatechars:100 }}</p>
+                    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+                    <a href="{% url 'buy_product' product.id %}" class="btn btn-success btn-sm">Buy</a>
+                    <a href="{% url 'enquiry_product' product.id %}" class="btn btn-primary btn-sm">Enquire</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products available currently.</p>
+        {% endfor %}
+    </div>
+</div>

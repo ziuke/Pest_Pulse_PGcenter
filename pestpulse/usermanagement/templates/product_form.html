@@ -1,0 +1,19 @@
+{% include 'header.html' %}
+{% load static %}
+
+
+<link rel="stylesheet" href="{% static 'assets/css/weed_form.css' %}">
+
+<div class="weed-form-container">
+
+    <h2>{{ title }}</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-buttons">
+          <button type="submit" class="btn-submit">Save</button>
+          <a href="{% url 'my_products' %}" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>

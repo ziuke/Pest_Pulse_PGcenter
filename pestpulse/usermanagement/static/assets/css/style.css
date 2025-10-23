@@ -1,0 +1,111 @@
+/* Reset defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full-screen background */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://source.unsplash.com/1600x900/?forest,nature') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Wrapper to center form */
+.form-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+/* Form box */
+.form-container {
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Form header */
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Group fields nicely */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Label */
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input fields */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus style */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 4px rgba(76, 175, 80, 0.4);
+}
+
+/* Submit button */
+form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #43a047;
+}
+
+/* Error message under fields */
+.error {
+    display: block;
+    margin-top: 5px;
+    color: #e53935;
+    font-size: 13px;
+}
+
+/* Success message */
+.success-msg {
+    margin-top: 15px;
+    text-align: center;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 500px) {
+    .form-container {
+        padding: 25px 20px;
+    }
+}

@@ -1,0 +1,121 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <!-- <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/page-title-bg.webp);">
+      <div class="container position-relative">
+        <h1>About</h1> -->
+        <!-- <p>Esse dolorum voluptatum ullam est sint nemo et est ipsa porro placeat quibusdam quia assumenda numquam molestias.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">About</li>
+          </ol> -->
+        <!-- </nav>
+      </div>
+    </div>End Page Title -->
+     <!-- !-- About Section --> 
+<section id="about" class="about section bg-dark text-white py-5">
+
+  <div class="content">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- Image Column -->
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="zoom-out">
+          <img src="{% static 'assets/img/img_long_5.jpg' %}" alt="PEST PULSE Platform" class="img-fluid rounded shadow">
+        </div>
+
+        <!-- Text Column -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+         <h1 style="color: white;">About</h1>
+<br><br>
+          <h3 class="content-subtitle text-white mb-2">Why Choose Us</h3>
+
+          <h2 class="content-title mb-4">
+            Empowering Farmers with <strong>Smart Pest Management</strong>
+          </h2>
+          <p class="opacity-75">
+            PEST PULSE is designed to simplify pest and weed control through AI-powered tools, real-time alerts, and community support — all built with farmers in mind.
+          </p>
+
+          <!-- Features -->
+          <div class="row mt-4">
+
+            <div class="col-lg-12 d-flex align-items-start mb-4">
+              <i class="bi bi-search me-4 display-6 text-success"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Smart Identification</h4>
+                <p class="text-white opacity-50">Quickly recognize pests and weeds with image-based tools and a rich database.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-12 d-flex align-items-start mb-4">
+              <i class="bi bi-bell-fill me-4 display-6 text-success"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Real-Time Alerts</h4>
+                <p class="text-white opacity-50">Receive instant notifications about nearby pest outbreaks and risks.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-12 d-flex align-items-start mb-4">
+              <i class="bi bi-people-fill me-4 display-6 text-success"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Community Support</h4>
+                <p class="text-white opacity-50">Connect with fellow farmers to share experiences, solutions, and advice.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-12 d-flex align-items-start">
+              <i class="bi bi-bar-chart-fill me-4 display-6 text-success"></i>
+              <div>
+                <h4 class="m-0 h5 text-white">Data-Driven Insights</h4>
+                <p class="text-white opacity-50">Track pest trends and make informed decisions with detailed analytics.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    
+    <!-- About 3 Section -->
+     <section id="about-3" class="about-3 section">
+
+  <div class="container">
+    <div class="row gy-4 justify-content-between align-items-center">
+
+      <!-- Image and Video Play Button -->
+      <div class="col-lg-6 order-lg-2 position-relative" data-aos="zoom-out">
+        <img src="{% static 'assets/img/img_sq_1.jpg' %}" alt="PEST PULSE Platform" class="img-fluid rounded">
+        <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn" aria-label="Watch Video">
+          <span class="play"><i class="bi bi-play-fill"></i></span>
+        </a>
+      </div>
+      <!-- Text Content -->
+      <div class="col-lg-5 order-lg-1" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="content-title mb-4">Smart Solutions for Pest and Weed Control</h2>
+        <p class="mb-4">
+          PEST PULSE empowers farmers with easy-to-use tools to identify pests and weeds, understand their impact, and apply effective management strategies that protect crops and boost yields.
+        </p>
+        <ul class="list-unstyled list-check mb-4">
+          <li>Quick and accurate pest and weed identification.</li>
+          <li>Customized control recommendations for specific crops.</li>
+          <li>Real-time alerts to prevent outbreaks and minimize damage.</li>
+        </ul>
+        </div>
+    </div>
+  </div>
+</section><!-- /About 3 Section -->
+{% include 'footer.html' %}

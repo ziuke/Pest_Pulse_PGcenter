@@ -1,0 +1,47 @@
+{% load static %}
+{% include 'header.html' %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | MySite</title>
+    <link rel="stylesheet" href="{% static 'assets/css/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                {{ form.password }}
+            </div>
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <!-- Align to left -->
+        <!-- Centered register section -->
+        <div class="register-container">
+          <p class="register-text">Don't have an account?</p>
+          <div class="register-links">
+            
+            
+            <a href="{% url 'register_farmer' %}">Register as Farmer</a> |
+            <a href="{% url 'register_expert' %}">Register as Expert</a> |
+            <a href="{% url 'register_shopkeeper' %}">Register as Shopkeeper</a>
+          </div>
+        </div>
+
+    </div>
+</body>
+</html>

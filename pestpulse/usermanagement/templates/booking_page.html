@@ -1,0 +1,10 @@
+{% include 'header.html' %}
+<h1>Booking for {{ product.name }}</h1>
+
+<p>Price: ₹{{ product.price }}</p>
+<p>Shopkeeper: {{ product.shopkeeper.username }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">Confirm Booking</button>
+</form>

@@ -1,0 +1,85 @@
+{% include 'header.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'assets/css/view_enquiries.css' %}">
+
+<div class="container mt-4 enquiry-page">
+    <h1 class="page-heading">Your Enquiries</h1>
+
+    {% if enquiries %}
+        {% for enquiry in enquiries %}
+            <!-- Full enquiry box -->
+            <div class="enquiry-card mb-4 p-3">
+
+                <!-- Product and users info -->
+                <div class="enquiry-info mb-3">
+                    <p><strong>Product:</strong> {{ enquiry.product.name }}</p>
+                    <p><strong>From:</strong>
+                        {% if enquiry.farmer == request.user %}
+                            You ({{ enquiry.farmer.email }})
+                        {% else %}
+                            {{ enquiry.farmer.username }} ({{ enquiry.farmer.email }})
+                        {% endif %}
+                    </p>
+                    <p><strong>To:</strong>
+                        {% if enquiry.shopkeeper == request.user %}
+                            You ({{ enquiry.shopkeeper.email }})
+                        {% else %}
+                            {{ enquiry.shopkeeper.username }} ({{ enquiry.shopkeeper.email }})
+                        {% endif %}
+                    </p>
+                    <p class="message-text"><strong>Message:</strong> {{ enquiry.message }}</p>
+                    <p><small class="text-muted">Sent at: {{ enquiry.sent_at|date:"M d, Y H:i" }}</small></p>
+                </div>
+
+                <!-- Replies section (all in one box) -->
+                {% with enquiry.enquiry_set.all as replies %}
+                    {% if replies %}
+                        <div class="replies-section mb-3">
+                            <h6>Replies:</h6>
+                            {% for reply in replies %}
+                                <div class="reply-entry mb-2">
+                                    <p>
+                                        <strong>
+                                            {% if reply.sender == request.user %}
+                                                You
+                                            {% elif reply.sender == enquiry.farmer %}
+                                                {{ reply.sender.username }} (Farmer)
+                                            {% elif reply.sender == enquiry.shopkeeper %}
+                                                {{ reply.sender.username }} (Shopkeeper)
+                                            {% else %}
+                                                {{ reply.sender.username }}
+                                            {% endif %}
+                                        </strong>
+                                        <span class="text-muted" style="font-size:0.8em;">{{ reply.sent_at|date:"M d, Y H:i" }}</span>
+                                    </p>
+                                    <p class="reply-message">{{ reply.message }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted mt-2"><em>No replies yet.</em></p>
+                    {% endif %}
+                {% endwith %}
+
+               <!-- Reply Form -->
+               <!-- Reply Form -->
+ <!-- Reply Form -->
+              <form method="post" class="reply-form mt-2 d-flex align-items-center">
+                 <!-- Reply Form -->
+
+                {% csrf_token %}
+                <input type="text" name="message" class="reply-input me-2" placeholder="Type your reply..." required>
+                <input type="hidden" name="enquiry_id" value="{{ enquiry.id }}">
+                <button type="submit" class="btn btn-reply">Send</button>
+              </form>
+
+
+
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No enquiries to show.</p>
+    {% endif %}
+</div>

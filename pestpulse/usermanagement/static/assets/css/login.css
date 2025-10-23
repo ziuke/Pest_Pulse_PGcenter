@@ -1,0 +1,109 @@
+/* Outer box - centered */
+.login-container {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: #f0fff0; /* light green background */
+    border: 1px solid #0b6623; /* dark green border */
+    text-align: left; /* labels aligned left */
+    font-family: Arial, sans-serif;
+}
+
+/* Heading - bold green, left-aligned */
+.login-container h2 {
+    color: #0b6623;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center; /* still centered */
+    margin-bottom: 25px;
+}
+
+/* Form group */
+.login-form .form-group {
+    display: flex;
+    flex-direction: column; /* labels above input */
+    margin-bottom: 15px;
+}
+
+/* Labels */
+.login-form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #0b6623;
+    font-size: 14px;
+}
+
+/* Inputs */
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #0b6623;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* Login button */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; /* green */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #19692c; /* dark green hover */
+}
+
+/* Messages */
+.message {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Register text */
+.register-text {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* Register links */
+.register-links a {
+    text-decoration: none;
+    color: #0b6623;
+    font-weight: bold;
+}
+
+.register-links a:hover {
+    text-decoration: underline;
+}
+/* Register section - center aligned */
+.register-container {
+    margin-top: 20px;
+    text-align: center; /* center the text and links */
+}
+
+/* Register text */
+.register-text {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* Register links */
+.register-links a {
+    text-decoration: none;
+    color: #0b6623;
+    font-weight: bold;
+    margin: 0 5px; /* spacing between links */
+}
+
+.register-links a:hover {
+    text-decoration: underline;
+}

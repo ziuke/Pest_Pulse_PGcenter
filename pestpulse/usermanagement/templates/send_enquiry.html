@@ -1,0 +1,16 @@
+{% include 'header.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'assets/css/send_enquiry.css' %}">
+
+<div class="enquiry-container">
+    <h1 class="enquiry-heading">Send Enquiry to {{ shopkeeper.username }}</h1>
+    <h3 class="product-heading">Product: {{ product.name }}</h3>
+
+    <form method="post" class="enquiry-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-send">Send Enquiry</button>
+    </form>
+</div>

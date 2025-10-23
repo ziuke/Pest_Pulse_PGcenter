@@ -1,0 +1,58 @@
+{% include 'header.html' %}
+{% load static %}
+
+<style>
+.chat-container {
+    max-width: 800px;
+    margin: 20px auto;
+}
+#chat-log {
+    height: 400px;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+}
+.chat-message {
+    margin-bottom: 5px;
+}
+.chat-message .user {
+    font-weight: bold;
+    color: #007bff;
+}
+.chat-message .time {
+    font-size: 0.8em;
+    color: #888;
+    margin-left: 5px;
+}
+#chat-input {
+    width: 80%;
+    padding: 8px;
+    margin-right: 5px;
+}
+#chat-submit {
+    padding: 8px 12px;
+}
+</style>
+
+<div class="chat-container">
+    <h2>Community Chat</h2>
+    <div id="chat-log">
+        {% for msg in messages %}
+        <div class="chat-message">
+            <span class="user">{{ msg.user.username }}</span>
+            <span class="time">({{ msg.timestamp|date:"H:i" }})</span>: 
+            <span class="content">{{ msg.content }}</span>
+        </div>
+        {% empty %}
+        <p>No messages yet. Start chatting!</p>
+        {% endfor %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="message" id="chat-input" placeholder="Type your message..." required />
+        <button type="submit" id="chat-submit">Send</button>
+    </form>
+</div>

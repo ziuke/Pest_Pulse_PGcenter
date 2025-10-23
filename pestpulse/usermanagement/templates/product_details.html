@@ -1,0 +1,23 @@
+{% include 'header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ product.name }}</h2>
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
+    {% else %}
+       <p><em>No image available</em></p>
+    {% endif %}
+    <p>{{ product.description }}</p>
+    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+    <p><strong>Quantity:</strong> {{ product.quantity }} {{ product.quantity_type }}</p>
+    <p><strong>Shopkeeper:</strong> {{ product.shopkeeper.username }}</p>
+
+    <!-- Buttons -->
+    <div class="mt-4">
+        <a href="{% url 'send_enquiry' product.id %}" class="btn btn-primary mr-2">Send Enquiry</a>
+        <a href="{% url 'buy_product' product.id %}" class="btn btn-success">Buy Product</a>
+    </div>
+</div>
+{% endblock %}

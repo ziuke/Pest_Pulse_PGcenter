@@ -1,0 +1,35 @@
+{% include 'header.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'assets/css/shopkeeper_orders.css' %}">
+
+<div class="orders-container">
+    <h1 class="orders-heading">Orders for Your Products</h1>
+
+    {% if orders %}
+        <table class="orders-table table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Buyer</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Order Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.buyer.username }}</td>
+                    <td>{{ order.quantity }} {{ order.product.quantity_type }}</td>
+                    <td>₹{{ order.total_price }}</td>
+                    <td>{{ order.order_date|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-orders-msg">You have no orders yet.</p>
+    {% endif %}
+</div>

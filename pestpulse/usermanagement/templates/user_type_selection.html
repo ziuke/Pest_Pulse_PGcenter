@@ -1,0 +1,39 @@
+{% load static %}
+
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/assets/admin_user_type.css' %}">
+
+<div class="container">
+    <!-- Heading -->
+    <h2 class="main-heading">Type of Users</h2>
+
+    <!-- Green Box containing user types and user lists -->
+    <div class="green-box">
+        <div class="content-box">
+            <!-- Left: User Types -->
+            <div class="user-types">
+                <ul>
+                    <li>Farmer</li>
+                    <li>Expert</li>
+                    <li>Shopkeeper</li>
+                </ul>
+            </div>
+
+            <!-- Right: User List -->
+            <div class="user-list">
+                <div class="list-box">
+                    <h4>Farmers</h4>
+                    <a href="{% url 'user_list' 'farmer' %}" class="user-link">View all farmers</a>
+                </div>
+                <div class="list-box">
+                    <h4>Experts</h4>
+                    <a href="{% url 'user_list' 'expert' %}" class="user-link">View all experts</a>
+                </div>
+                <div class="list-box">
+                    <h4>Shopkeepers</h4>
+                    <a href="{% url 'user_list' 'shopkeeper' %}" class="user-link">View all shopkeepers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

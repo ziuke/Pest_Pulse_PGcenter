@@ -1,0 +1,72 @@
+/* Table styling */
+table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+table th {
+    background-color: #4CAF50; /* green */
+    color: #000;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #e0f2e9;
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 5px;
+    color: #fff;
+    transition: background-color 0.3s;
+}
+
+.btn.approve {
+    background-color: #4CAF50; /* green */
+}
+
+.btn.approve:hover {
+    background-color: #45a049;
+}
+
+.btn.reject {
+    background-color: #f44336; /* red */
+}
+
+.btn.reject:hover {
+    background-color: #d32f2f;
+}
+
+/* Back button */
+.back-btn {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background-color: #4CAF50;
+}

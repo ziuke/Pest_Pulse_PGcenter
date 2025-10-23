@@ -1,0 +1,48 @@
+.chat-box {
+    background-color: #e6f5e9; /* Light green background */
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 128, 0, 0.1);
+    margin: auto;
+    max-width: 800px;
+}
+
+.box-heading {
+    color: #000; /* Black text */
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+/* Table heading green */
+.chat-table thead th {
+    background-color: #28a745;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Table body center aligned */
+.chat-table tbody td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Green chat button */
+.btn-chat {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+    padding: 5px 12px;
+    font-size: 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-chat:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    color: white;
+}

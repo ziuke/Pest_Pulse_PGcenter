@@ -1,0 +1,86 @@
+
+/* Page Heading */
+.page-heading {
+    color: #0b6623; /* dark green text */
+    background-color: #e6f5d0; /* light green background */
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Outer enquiry card */
+.enquiry-card {
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    background-color: #f0fff0; /* light green */
+    padding: 20px;
+}
+
+/* Enquiry info */
+.enquiry-info p {
+    margin: 3px 0;
+}
+
+/* Replies section */
+.replies-section {
+    border: 1px solid #0b6623;
+    border-radius: 5px;
+    background-color: #f9fff9;
+    padding: 10px;
+}
+
+/* Individual reply entry */
+.reply-entry {
+    padding: 5px 0;
+}
+
+/* Messages in red */
+.message-text, .reply-message {
+    color: red;
+}
+
+/* Reply form - input and button inline */
+.reply-form {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* Reply input (rectangular, flexible width) */
+.reply-form .reply-input {
+    flex: 1; /* takes remaining width */
+    border: 1px solid #0b6623;
+    border-radius: 5px;
+    padding: 8px;
+    height: 40px;
+    font-size: 1em;
+    margin-right: 10px; /* space between input and button */
+}
+
+/* Send Reply button - small, green */
+.btn-reply {
+    width: 100px; /* fixed width */
+    height: 40px; /* same height as input */
+    background-color: #28a745; /* green */
+    color: green; /* text white */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-reply:hover {
+    background-color: #19692c; /* dark green on hover */
+}
+
+/* Navbar links - no underline */
+.navbar a {
+    text-decoration: none !important;
+}
+
+.navbar a:hover {
+    color: #0b6623;
+    text-decoration: none;
+}

@@ -1,0 +1,48 @@
+.custom-table-box {
+    background-color: #e6f9e6; /* Light green */
+    border: 2px solid #28a745; /* Green border */
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.custom-table-box h2 {
+    color: #28a745; /* Green heading */
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.table thead th {
+    background-color: #c8facc; /* Light green header */
+    color: #000; /* Black text */
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table td,
+.table th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.btn-sm {
+    margin: 2px;
+}
+/* Live sea green button */
+.btn-sea-green {
+    background-color: #20B2AA; /* sea green */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-sea-green:hover {
+    background-color: #178f86; /* darker sea green on hover */
+}

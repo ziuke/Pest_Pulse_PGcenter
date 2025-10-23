@@ -1,0 +1,97 @@
+/* Outer box - centered */
+.register-container {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: #f0fff0; /* light green background */
+    border: 1px solid #0b6623; /* dark green border */
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+/* Heading - centered, green */
+.register-heading {
+    color: #0b6623; /* dark green */
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Messages */
+.message {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Form styling */
+.register-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form group - label above input */
+.register-form .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+/* Labels */
+.register-form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #0b6623;
+    font-size: 14px;
+}
+
+/* Inputs, selects, textareas - same width */
+.register-form input,
+.register-form select,
+.register-form textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #0b6623;
+    border-radius: 6px;
+    font-size: 1em;
+    box-sizing: border-box;
+    margin-bottom: 5px;
+}
+
+/* Help text - small size */
+.form-help {
+    font-size: 12px;
+    color: #555;
+}
+
+/* Field errors - red, small size */
+.field-error {
+    font-size: 12px;
+    color: red;
+}
+
+/* Register button - green, full width */
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; /* green */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-register:hover {
+    background-color: #19692c; /* dark green hover */
+}
+/* Center login link */
+.login-link-center {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}

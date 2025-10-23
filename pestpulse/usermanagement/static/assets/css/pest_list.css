@@ -1,0 +1,90 @@
+.pest-list-box {
+    background-color: #e6f9e6; /* Light green shade */
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 128, 0, 0.1);
+}
+
+.box-heading {
+    color: #000000; /* Black text */
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+/* Table heading green color */
+.pest-table thead th {
+    background-color: #28a745; /* Bootstrap green */
+    color: white;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Center table cell content */
+.pest-table tbody td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Container for action buttons to keep inline */
+.action-buttons {
+    display: flex;
+    justify-content: center; /* center horizontally */
+    gap: 8px; /* space between buttons */
+}
+
+/* Green buttons for Edit and Delete */
+.btn-edit {
+    background-color: #218838; /* Darker green */
+    border-color: #1e7e34;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.btn-edit:hover {
+    background-color: #1e7e34;
+    border-color: #1c7430;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #28a745; /* Normal green */
+    border-color: #218838;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.btn-delete:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    color: white;
+}
+
+/* Add Pest green button (large, centered on top) */
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    padding: 10px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    color: white;
+}

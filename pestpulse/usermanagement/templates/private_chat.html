@@ -1,0 +1,25 @@
+{% include 'header.html' %}
+{% load static %}
+ <link rel="stylesheet" href="{% static 'assets/css/private_chat.css' %}">
+
+
+<div class="chat-container">
+    <h3 class="chat-heading">Chat with {{ expert.username|title }}</h3>
+    <div id="chat-log">
+        {% for msg in messages %}
+        <div class="message {% if msg.sender == request.user %}self{% else %}other{% endif %}">
+            <strong>{{ msg.sender.username }}</strong>: {{ msg.content }}
+            <br>
+            <small>{{ msg.timestamp|date:"H:i" }}</small>
+        </div>
+        {% empty %}
+        <p>No messages yet. Say hi!</p>
+        {% endfor %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="message" id="chat-input" placeholder="Type your message..." required>
+        <button type="submit" id="chat-submit">Send</button>
+    </form>
+</div>

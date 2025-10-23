@@ -1,0 +1,53 @@
+{% include 'header.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/css/profile.css' %}">
+
+<div class="profile-container">
+    <div class="profile-header">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}" alt="Profile Picture">
+        {% else %}
+            <img src="{% static 'images/default_profile.png' %}" alt="Profile Picture">
+        {% endif %}
+        <h2>{{ user.username|title }}</h2>
+    </div>
+
+    <div class="profile-details">
+        {% if profile.contact %}
+            <p><strong>Contact:</strong> {{ profile.contact }}</p>
+        {% endif %}
+        {% if profile.years_of_experience %}
+            <p><strong>Experience:</strong> {{ profile.years_of_experience }} years</p>
+        {% endif %}
+        {% if profile.bio %}
+            <p><strong>Bio:</strong> {{ profile.bio }}</p>
+        {% endif %}
+
+        {% if user.user_type == 'expert' and profile.expertise_area %}
+            <p><strong>Expertise Area:</strong> {{ profile.expertise_area }}</p>
+        {% endif %}
+
+        {% if user.user_type == 'expert' and profile.qualification %}
+            <p><strong>Qualification:</strong> {{ profile.qualification }}</p>
+        {% endif %}
+
+        {% if user.user_type == 'shopkeeper' and profile.shop_name %}
+            <p><strong>Shop Name:</strong> {{ profile.shop_name }}</p>
+            <p><strong>Shop Location:</strong> {{ profile.shop_location }}</p>
+            <p><strong>Contact:</strong> {{ profile.contact }}</p>
+        {% endif %}
+
+        {% if user.user_type == 'farmer' and profile.farm_location %}
+            <p><strong>Farm Name:</strong> {{ profile.farm_name }}</p>
+            <p><strong>Farm Location:</strong> {{ profile.farm_location }}</p>
+            <p><strong>Crop Names:</strong> {{ profile.crop_type }}</p>
+            <p><strong>Experience:</strong> {{ profile.experience }}</p>
+            <p><strong>Bio:</strong> {{ profile.bio }}</p>
+        {% endif %}
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'edit_profile' %}">Edit Profile</a>
+        <a href="{% url 'change_password' %}">Change Password</a>
+    </div>
+</div>

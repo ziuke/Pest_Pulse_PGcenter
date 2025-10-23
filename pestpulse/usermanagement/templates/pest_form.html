@@ -1,0 +1,17 @@
+{% include 'header.html' %}
+{% load static %}
+
+
+<link rel="stylesheet" href="{% static 'assets/css/weed_form.css' %}">
+
+<div class="weed-form-container">
+    <h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Pest</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-buttons">
+            <button type="submit" class="btn-submit">{% if form.instance.pk %}Update{% else %}Add{% endif %}</button>
+            <a href="{% url 'pest_list' %}" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>

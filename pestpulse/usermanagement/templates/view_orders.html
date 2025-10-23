@@ -1,0 +1,35 @@
+{% include 'header.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/css/orders.css' %}">
+
+<div class="custom-table-box">
+    <h2>Your Orders</h2>
+
+    {% if orders %}
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Order Date</th>
+                     <th>Shop Owner</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.product.name }}</td>
+                        <td>{{ order.quantity }} {{ order.product.quantity_type }}</td>
+                        <td>₹{{ order.total_price }}</td>
+                        <td>{{ order.order_date|date:"M d, Y H:i" }}</td>
+                        <td>{{ order.shopkeeper.username }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-orders-message">You have no orders yet.</p>
+    {% endif %}
+</div>

@@ -1,0 +1,33 @@
+{% include 'header.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/css/chat_list.css' %}">
+
+<div class="container mt-4">
+    <div class="chat-box p-4">
+        <h2 class="box-heading">My Chats</h2>
+        <table class="table table-striped table-bordered chat-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Mail ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.username|title }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <a href="{% url 'expert_private_chat' user.id %}" class="btn btn-sm btn-chat">Open Chat</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="text-center">No chats yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

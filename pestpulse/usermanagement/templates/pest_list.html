@@ -1,0 +1,50 @@
+{% include 'header.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'assets/css/pest_list.css' %}">
+
+<div class="container mt-4 pest-list-box">
+    <h2 class="box-heading">Pest List</h2>
+
+    <div class="text-center mb-3">
+        <a href="{% url 'add_pest' %}" class="btn btn-success btn-lg">Add Pest</a>
+    </div>
+
+    <table class="table pest-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Symptoms</th>
+                <th>Affected Crops</th>
+                <th>Mode of Attack</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pest in pests %}
+            <tr>
+                <td>{{ pest.id }}</td>
+                <td>{{ pest.name }}</td>
+                <td>{{ pest.description }}</td>
+                <td>{{ pest.get_pest_type_display }}</td>
+                <td>{{ pest.symptoms }}</td>
+                <td>{{ pest.affected_crops }}</td>
+                <td>{{ pest.mode_of_attack }}</td>
+                <td>
+                   <div class="action-buttons">
+                     <a href="{% url 'edit_pest' pest.id %}" class="btn btn-sm btn-edit">Edit</a>
+                     <a href="{% url 'delete_pest' pest.id %}" class="btn btn-sm btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No pests found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
